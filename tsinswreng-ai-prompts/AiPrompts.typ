@@ -235,3 +235,20 @@ $"Review-{time}.typ"
 #H[一次性找清同類問題][
 	#一次性找清同類問題
 ]
+
+#let 按實際情況分析 = [
+// only talking about rules and law are meaningless.
+// like law of labor.
+// companies in China wildly violate it
+// but there are rarely cost for the violation.
+// therefore you should be pratical.
+
+必須按實際情況分析,
+考慮最可能的情況。
+不要總是假設極端情況,
+那樣沒有意義。
+]
+
+#H[按實際情況分析][
+	#按實際情況分析
+]
