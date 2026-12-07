@@ -1,3 +1,6 @@
+/* 
+dotnet ../../../../tsinswreng-scriptorium/Scriptorium.cs -- compile AiPrompts.typ -o AiPrompts.md
+ */
 //此文件不是真skill
 #import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
 // #let H = auto-heading;
