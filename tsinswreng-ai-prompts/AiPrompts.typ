@@ -1,6 +1,9 @@
 //此文件不是真skill
 #import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
-#let H = auto-heading;
+// #let H = auto-heading;
+#import "@local/tsinswreng-scriptorium:0.1.0": *
+#show: _Show
+
 \-\-\-
 
 name: tsinswreng-llm-prompts
@@ -9,7 +12,30 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 
 \-\-\-
 
-#let 要負責地執行 = [
+#let Mk(body, param)={
+	return (
+		body:body, param:param
+	)
+}
+
+#let GetBody(obj) = {
+	obj.body
+}
+
+#let GetParam(obj) = {
+	obj.param
+}
+
+#let RenderAll(obj) = {
+GetBody(obj)
+quote(block: true)[
+	#GetParam(obj)
+]
+}
+
+
+
+#let 要負責地執行 = Mk([
 我的職責是這個項目的項目經理 產品經理 架構師
 代碼都不是我寫的。
 我只能回答需求或大架構上的問題。
@@ -21,14 +47,14 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 尤其是在大方向上 如方案技術選型上。
 如果該做的你不做 到下一輪審查還會被審出來 那樣只會浪費時間。
 如果實在有特殊情況不做 你就寫註釋說明原因
-]
+],[])
 
 #H[要負責地執行][
-	#要負責地執行
+	#RenderAll(要負責地執行)
 ]
 
 
-#let 第一輪代碼審查 = [
+#let 第一輪代碼審查 = Mk([
 看skill和記憶。
 給這個項目做一下代碼審查。
 我稍後會給定你一個重點審查範圍。
@@ -36,68 +62,68 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 你從 重點審查範圍 開始看,
 途中若發現了其他有問題的地方也要算數。
 這些skill提到的點 逐條對照看
-
-重點審查範圍: 最近幾次修改
-參考的skill: csharp, common-code-review 等
-]//時間自己改
+],[
+	#I[重點審查範圍: 最近幾次修改]
+	#I[參考的skill: csharp, common-code-review 等]
+])//時間自己改
 
 #H[第一輪代碼審查][
-	#第一輪代碼審查
+	#RenderAll(第一輪代碼審查)
 ]
 
-#let 第二輪代碼審查 = [
+#let 第二輪代碼審查 = Mk([
 再審一輪,
 重點 深入地 審查 工程 架構 設計 可維護性 可擴展性 可測試性 等方面。
 skill提到的 這些方面相關的點 逐條對照看
-]
+],[])
 
 #H[第二輪代碼審查][
-	#第二輪代碼審查
+	#RenderAll(第二輪代碼審查)
 ]
 
 
-#let 合併代碼審查提示詞=[
-	看skill和記憶。
-	給我做兩輪代碼審查。
+#let 合併代碼審查提示詞 = Mk([
+看skill和記憶。
+給我做兩輪代碼審查。
 	
-第一輪審查的要求:{
-#第一輪代碼審查
-}
+第一輪審查的要求:[第一輪審查要求]
+#GetBody(第一輪代碼審查)
+[/第一輪審查要求]
 
 
-第二輪審查的要求:{
-#第二輪代碼審查
-}
+第二輪審查的要求:[第二輪審查要求]
+#GetBody(第二輪代碼審查)
+[/第二輪審查要求]
 
 每輪審查之後 都要把這一輪的審查結果寫進報告裏,
 寫了之後纔能開始下一輪。
 千萬不要合併輪次！
 必須一輪輪來 按各輪次各自的要求來！
 
-重點審查範圍: 最近幾次修改
-參考的skill: csharp, common-code-review 等
-審查報告寫在
-```cs
-var time = DateTime.Now.ToString("yyyy_MMdd_HHmmss");
-$"Review-{time}.typ"
-```
-裏面。
-]
+],
+[
+	#I[審查報告命名爲:
+	```cs
+	var time = DateTime.Now.ToString("yyyy_MMdd_HHmmss");
+	$"Review-{time}.typ"
+	```
+	]
+	#GetParam(第一輪代碼審查)
+	#GetParam(第二輪代碼審查)
+	#I[審查報告放置的位置: ]
+])
 
 #H[合併代碼審查提示詞][
-	#合併代碼審查提示詞
+	#RenderAll(合併代碼審查提示詞)
 ]
 
-#let 多智能體並審 = [
-	你開n個子智能體,
+#let 多智能體並審 = Mk([
+	你復用n個子智能體(必須優先復用已有的 不準擅自新開！),
 	你讓他們各自做一樣的代碼審查。
 	審查要求:
-	
-	{
-	
-		#合併代碼審查提示詞
-	
-	}
+	[審查要求]
+		#GetBody(合併代碼審查提示詞)
+	[/審查要求]
 	
 	你自己不用審。
 	等所有子智能體都審完的時候,
@@ -105,12 +131,13 @@ $"Review-{time}.typ"
 	然後再出一份匯總報告給我。
 	這樣報告的總數就是n+1份。
 	
-	要求: 子智能體數量n=2
-	輸出結果報告 所在的文件夾: 
-]
+],[
+#GetParam(合併代碼審查提示詞)
+#I[子智能體數量n=2]
+])
 
 #H[多智能體並審][
-	#多智能體並審
+	#RenderAll(多智能體並審)
 ]
 
 //適用于 許願式編譯 做一個功能 久不成時
