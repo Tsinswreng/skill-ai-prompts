@@ -5,7 +5,7 @@ dotnet ../../../../tsinswreng-scriptorium/Scriptorium.cs -- compile AiPrompts.ty
 #import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
 // #let H = auto-heading;
 #import "@local/tsinswreng-scriptorium:0.1.0": *
-#show: _Show
+//#show: _Show
 
 \-\-\-
 
@@ -251,6 +251,24 @@ skill提到的 這些方面相關的點 逐條對照看
 
 #H[想CommitMsg][
 	#想CommitMsg
+]
+
+#let Ai分支 = [
+ai分支提交代碼的規範:
+純AI發起的提交 要加上 `ai:`前綴。
+不與其他內容衝突。
+比如本來應該寫成`fix:xxxx`的,
+如果是AI發起的,
+最終就應該是`ai:fix:xxxx`
+
+對于ai分支或ai-開頭的分支,
+你可以在上面改動或做僅限本地的git寫操作 (add, commit等)
+但不能做涉及遠端的, 如push等。
+自己控制commit粒度
+]
+
+#H[Ai分支][
+	#Ai分支
 ]
 
 #let 一次性找清同類問題 = [
