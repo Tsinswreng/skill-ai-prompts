@@ -241,7 +241,7 @@ skill提到的 這些方面相關的點 逐條對照看
 	git add aaa
 	git add bbb
 	git commit -m "$(cat <<'EOF'
-		blabla
+	blabla
 	EOF
 	)"
 	......
