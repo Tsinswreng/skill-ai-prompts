@@ -9,7 +9,7 @@ dotnet ../../../../tsinswreng-scriptorium/Scriptorium.cs -- compile AiPrompts.ty
 
 \-\-\-
 
-name: tsinswreng-llm-prompts
+name: tsinswreng-ai-prompts
 
 description: 零碎的 大模型提示詞集合。供人類使用 不是真正的skill
 
@@ -88,7 +88,14 @@ quote(block: true)[
 這些skill提到的點 逐條對照看
 ],[
 	#I[重點審查範圍: 最近幾次修改]
-	#I[參考的skill: csharp, common-code-review 等]
+	#I[參考的skill:][
+		#I[csharp]
+		#I[common-code-review]
+		#I[csharp/csharp.typ]
+		#I[csharp-dev-kit]
+		#I[avalonia]
+		#I[ui-design]
+	]
 ])//時間自己改
 
 #H[第一輪代碼審查][
@@ -109,15 +116,18 @@ skill提到的 這些方面相關的點 逐條對照看
 #let 合併代碼審查提示詞 = Mk([
 看skill和記憶。
 給我做兩輪代碼審查。
-	
-第一輪審查的要求:[第一輪審查要求]
+
+{第一輪審查要求}
+
 #GetBody(第一輪代碼審查)
-[/第一輪審查要求]
 
+{/第一輪審查要求}
 
-第二輪審查的要求:[第二輪審查要求]
+{第二輪審查要求}
+
 #GetBody(第二輪代碼審查)
-[/第二輪審查要求]
+
+{/第二輪審查要求}
 
 每輪審查之後 都要把這一輪的審查結果寫進報告裏,
 寫了之後纔能開始下一輪。
@@ -154,6 +164,12 @@ skill提到的 這些方面相關的點 逐條對照看
 	你分別看他們的報告。
 	然後再出一份匯總報告給我。
 	這樣報告的總數就是n+1份。
+	
+	提及的skill,
+	除了負責審查的子智能體要看之外,
+	你自己也要看。
+	你自己先看過一遍再派子智能體。
+	向子智能體下令時不要歪曲我的原意。
 	
 ],[
 #GetParam(合併代碼審查提示詞)
