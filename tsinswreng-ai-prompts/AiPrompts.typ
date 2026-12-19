@@ -96,6 +96,7 @@ quote(block: true)[
 		#I[avalonia]
 		#I[ui-design]
 	]
+	報告內容寫法 參照common-code-review的要求
 ])//時間自己改
 
 #H[第一輪代碼審查][

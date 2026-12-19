@@ -32,6 +32,7 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 >   - avalonia
 >   - ui-design
 > 
+> 報告內容寫法 參照common-code-review的要求
 
 ## 第二輪代碼審查
 
@@ -69,6 +70,9 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 >   - csharp-dev-kit
 >   - avalonia
 >   - ui-design
+> 
+> 報告內容寫法 參照common-code-review的要求
+> 
 > - 審查報告放置的位置:
 > 
 
@@ -109,6 +113,9 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 >   - csharp-dev-kit
 >   - avalonia
 >   - ui-design
+> 
+> 報告內容寫法 參照common-code-review的要求
+> 
 > - 審查報告放置的位置:
 > - 子智能體數量n=2
 > 
