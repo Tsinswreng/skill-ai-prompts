@@ -30,10 +30,14 @@ description: 零碎的 大模型提示詞集合。供人類使用 不是真正�
 }
 
 #let RenderAll(obj) = {
+"{"
+parbreak()
 GetBody(obj)
 quote(block: true)[
 	#GetParam(obj)
 ]
+parbreak()
+"}"
 }
 
 
