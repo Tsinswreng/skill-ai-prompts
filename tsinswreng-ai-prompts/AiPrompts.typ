@@ -443,3 +443,11 @@ ai分支提交代碼的規範:
 #H[垃圾問題][
 	#RenderAll(垃圾問題)
 ]
+
+
+
+#Todo[][
+	command-gate檢查命令:
+	- 複雜命令提示用cssh
+	- 嵌套 提示 用 heredoc
+]
